@@ -1,9 +1,10 @@
 {
- "hours": 2366,
- "students": 74,
- "counted_until": "2026-11-26T17:00:00+01:00",
- "updated": "2026-11-26",
+ "hours": 2376,
+ "students": 76,
+ "counted_until": "2026-11-29T23:48:31+01:00",
+ "updated": "2026-11-29",
  "known_students": [
+  "adam vajk",
   "agyas benedek csiszar",
   "anna keller",
   "antal mark",
@@ -27,6 +28,7 @@
   "marcell richter",
   "mihalyi milan",
   "neder samu",
+  "nora toth",
   "petra urban",
   "sandor verebelyi",
   "sarga titan",
