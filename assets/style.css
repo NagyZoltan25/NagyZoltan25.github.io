@@ -769,3 +769,7 @@ html{scroll-padding-top:90px}
 /* fejléc: a logó szövege soha ne csússzon a menüre */
 .logo{flex:none}
 @media (min-width:1241px){.nav a{padding:10px 8px}.site-header .nav{gap:2px}}
+/* telefon/tablet: a logó engedjen helyet a gomboknak, az alcím rejtve */
+@media (max-width:1240px){.logo{flex:0 1 auto;min-width:0}.logo-text{min-width:0;overflow:hidden}.site-header .theme-btn,.site-header .menu-btn{flex:none}}
+@media (max-width:640px){.logo-text small{display:none}}
+@media (max-width:380px){.logo{font-size:16px;gap:8px}.logo img{width:36px;height:36px}.site-header .theme-btn{margin-left:4px}}
