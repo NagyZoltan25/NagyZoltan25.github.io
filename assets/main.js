@@ -254,7 +254,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
     index:[['korrepetalas.html#foglalas','Órát foglalok'],['tanacsadas.html#foglalas','Tanácsadás']],
     korrepetalas:[['#foglalas','Órát foglalok'],tel],
     tanacsadas:[['#foglalas','Díjmentes időpont'],tel],
-    karrier:[['#jelentkezes','Jelentkezem'],tel],
+    karrier:[['#jelentkezes','Visszahívást kérek'],tel],
     rolam:[['#kapcsolat','Kapcsolat'],tel]
   };
   var cfg=bars[page]||[['rolam.html#kapcsolat','Kapcsolat'],tel];
