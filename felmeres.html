@@ -53,16 +53,17 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1c1230;font-weight:600}
-.sample{color:var(--mute);font-size:13px;margin:0 0 16px}
+.money input::placeholder{color:#7d6d9c}
+.empty{color:var(--mute);margin:18px 0 0}
 </style>
 <main class="band" style="padding-top:20px"><div class="wrap grid">
 <form class="card" id="f" novalidate>
-  <p class="sample">Mintaértékekkel töltöttem ki – írd át a sajátjaidra.</p>
-  <div class="q"><label for="inc">Havi nettó jövedelem</label><small>A háztartás összes nettó bevétele</small><div class="money"><input id="inc" inputmode="numeric" value="450 000"><span>Ft</span></div></div>
-  <div class="q"><label for="fix">Havi kötelező kiadások</label><small>Lakhatás, rezsi, élelmiszer, közlekedés, hitelek nélkül</small><div class="money"><input id="fix" inputmode="numeric" value="260 000"><span>Ft</span></div></div>
-  <div class="q"><label for="loan">Havi hiteltörlesztés</label><small>Lakáshitel, személyi kölcsön, hitelkártya összesen</small><div class="money"><input id="loan" inputmode="numeric" value="60 000"><span>Ft</span></div></div>
-  <div class="q"><label for="sav">Havonta félreteszel</label><div class="money"><input id="sav" inputmode="numeric" value="30 000"><span>Ft</span></div></div>
-  <div class="q"><label for="res">Gyorsan elérhető tartalék most</label><small>Számlán, megtakarításban – amit egy héten belül elérsz</small><div class="money"><input id="res" inputmode="numeric" value="300 000"><span>Ft</span></div></div>
+  <div class="q"><span class="lbl" id="l-cur">Pénznem</span><div class="seg cur" data-k="cur" role="group" aria-labelledby="l-cur"><button type="button" data-v="HUF">HUF</button><button type="button" data-v="EUR">EUR</button><button type="button" data-v="USD">USD</button><button type="button" data-v="RON">RON</button></div></div>
+  <div class="q"><label for="inc">Havi nettó jövedelem</label><small>A háztartás összes nettó bevétele</small><div class="money"><input id="inc" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cu">Ft</span></div></div>
+  <div class="q"><label for="fix">Havi kötelező kiadások</label><small>Lakhatás, rezsi, élelmiszer, közlekedés, hitelek nélkül</small><div class="money"><input id="fix" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cu">Ft</span></div></div>
+  <div class="q"><label for="loan">Havi hiteltörlesztés</label><small>Lakáshitel, személyi kölcsön, hitelkártya összesen</small><div class="money"><input id="loan" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cu">Ft</span></div></div>
+  <div class="q"><label for="sav">Havonta félreteszel</label><div class="money"><input id="sav" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cu">Ft</span></div></div>
+  <div class="q"><label for="res">Gyorsan elérhető tartalék most</label><small>Számlán, megtakarításban – amit egy héten belül elérsz</small><div class="money"><input id="res" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cu">Ft</span></div></div>
   <div class="q"><span class="lbl" id="l-dep">Van, aki anyagilag rád számít?</span><div class="seg" data-k="dep" role="group" aria-labelledby="l-dep"><button type="button" data-v="1">Igen</button><button type="button" data-v="0">Nem</button></div></div>
   <div class="q"><span class="lbl" id="l-ins">Van élet- vagy jövedelempótló biztosításod?</span><div class="seg" data-k="ins" role="group" aria-labelledby="l-ins"><button type="button" data-v="2">Van</button><button type="button" data-v="0">Nincs</button><button type="button" data-v="1">Nem tudom</button></div></div>
   <div class="q"><span class="lbl" id="l-pen">Takarékoskodsz nyugdíjra?</span><div class="seg" data-k="pen" role="group" aria-labelledby="l-pen"><button type="button" data-v="0">Nem</button><button type="button" data-v="1">Egy formában</button><button type="button" data-v="2">Többféle módon</button></div></div>
@@ -106,9 +107,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     <div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="84"/><circle class="fg" id="arc" cx="100" cy="100" r="84"/></svg><b><span><span id="score">–</span><small>/ 100</small></span></b></div>
     <div class="verdict"><h2 id="vt">Számolok…</h2><p id="vp"></p></div>
   </div>
+  <p class="empty" id="wait">A jövedelem, a kiadások és a négy választós kérdés kell az eredményhez. A többi mező lehet 0.</p>
+  <div id="out" hidden>
   <div class="bars" id="bars"></div>
   <p class="grow" id="grow"></p>
   <div class="todo"><h3>A te három legfontosabb lépésed</h3><ol id="todo"></ol></div>
+  </div>
   <div class="cta">
     <h3>Átnézzük együtt a te helyzetedet?</h3>
     <p>15 perces, díjmentes telefonos beszélgetés. Megmutatom, melyik lépéssel kezdd, és mennyit hoz.</p>
@@ -131,7 +135,9 @@ footer p{margin:0 0 6px;max-width:80ch}
 {
 const $=id=>document.getElementById(id);
 const ids=['inc','fix','loan','sav','res'];
-const sel={dep:'1',ins:'0',pen:'0',bud:'1'};
+const sel={cur:'HUF',dep:null,ins:null,pen:null,bud:null};
+const CUR={HUF:'Ft',EUR:'EUR',USD:'USD',RON:'RON'};
+const m=n=>fmt(n)+'\u00a0'+CUR[sel.cur];
 const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
 const fmt=n=>Math.round(n).toLocaleString('hu-HU').replace(/ /g,' ');
 const clamp=x=>Math.max(0,Math.min(100,x));
@@ -140,8 +146,8 @@ const C=2*Math.PI*84;$('arc').style.strokeDasharray=C;
 for(const g of document.querySelectorAll('.seg')){
   const k=g.dataset.k;
   for(const b of g.querySelectorAll('button')){
-    b.setAttribute('aria-pressed',b.dataset.v===sel[k]);
-    b.addEventListener('click',()=>{sel[k]=b.dataset.v;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);calc()});
+    b.setAttribute('aria-pressed',String(b.dataset.v===sel[k]));
+    b.addEventListener('click',()=>{sel[k]=b.dataset.v;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);if(k==='cur')for(const u of document.querySelectorAll('.cu'))u.textContent=CUR[sel.cur];calc()});
   }
 }
 for(const id of ids){
@@ -152,8 +158,18 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 
 const colour=s=>s>=70?'var(--ok)':s>=40?'var(--acc2)':'var(--bad)';
 
+function showEmpty(n){
+  $('out').hidden=true;$('wait').hidden=false;
+  $('score').textContent='–';$('arc').style.strokeDashoffset=C;$('arc').style.stroke='var(--acc)';
+  $('vt').textContent='Töltsd ki a kérdéseket';
+  $('vp').textContent=n===1?'Még 1 válasz hiányzik, és megkapod az eredményed.':`Még ${n} válasz hiányzik, és megkapod az eredményed.`;
+  $('ctaLink').href='https://tally.so/r/ArdO6W?forras=allapotfelmero';
+}
 function calc(){
   const inc=num($('inc').value),fix=num($('fix').value),loan=num($('loan').value),sav=num($('sav').value),res=num($('res').value);
+  const missing=(inc?0:1)+(fix?0:1)+['dep','ins','pen','bud'].filter(k=>sel[k]===null).length;
+  if(missing){showEmpty(missing);return}
+  $('out').hidden=false;$('wait').hidden=true;
   const dep=sel.dep==='1',ins=+sel.ins,pen=+sel.pen,bud=+sel.bud;
   const monthly=fix+loan;
   const months=monthly?res/monthly:0;
@@ -164,18 +180,18 @@ function calc(){
   const P=[
     {k:'tartalek',n:'Vésztartalék',w:20,s:clamp(months/6*100),note:months>=0.1?`${months.toFixed(1).replace('.',',')} hónapra elég`:'nincs tartalék',
      todo:months<3
-       ?`<b>Első cél: ${fmt(monthly*3)} Ft vésztartalék</b> (3 havi kiadás). Most ${fmt(Math.max(0,monthly*3-res))} Ft hiányzik. Ha megvan, a következő cél a 6 havi tartalék: ${fmt(monthly*6)} Ft. Külön számlán tartsd, ne a folyószámládon.`
-       :`<b>Az első lépcső megvan, most jön a 6 havi tartalék: ${fmt(monthly*6)} Ft.</b> Még ${fmt(Math.max(0,monthly*6-res))} Ft hiányzik. Külön számlán tartsd, ne a folyószámládon.`},
+       ?`<b>Első cél: ${m(monthly*3)} vésztartalék</b> (3 havi kiadás). Most ${m(Math.max(0,monthly*3-res))} hiányzik. Ha megvan, a következő cél a 6 havi tartalék: ${m(monthly*6)}. Külön számlán tartsd, ne a folyószámládon.`
+       :`<b>Az első lépcső megvan, most jön a 6 havi tartalék: ${m(monthly*6)}.</b> Még ${m(Math.max(0,monthly*6-res))} hiányzik. Külön számlán tartsd, ne a folyószámládon.`},
     {k:'megtakaritas',n:'Megtakarítás',w:20,s:clamp(rate/0.2*100),note:`a jövedelmed ${Math.round(rate*100)}%-a`,
      todo:rate<0.1
-       ?`<b>Első cél: tegyél félre havi ${fmt(inc*0.1)} Ft-ot</b> (a jövedelem 10%-a). Ha ez stabilan megy, emeld 20%-ra: ${fmt(inc*0.2)} Ft. Állíts be automatikus átutalást fizetésnapra – amit nem látsz, azt nem költöd el.`
-       :`<b>A 10% megvan, most törekedj 20%-ra: havi ${fmt(inc*0.2)} Ft.</b> Minden fizetésemelés felét told a megtakarításba, így észrevétlenül éred el.`},
+       ?`<b>Első cél: tegyél félre havonta ${m(inc*0.1)} összeget</b> (a jövedelem 10%-a). Ha ez stabilan megy, emeld 20%-ra: ${m(inc*0.2)}. Állíts be automatikus átutalást fizetésnapra – amit nem látsz, azt nem költöd el.`
+       :`<b>A 10% megvan, most törekedj 20%-ra: havi ${m(inc*0.2)}.</b> Minden fizetésemelés felét told a megtakarításba, így észrevétlenül éred el.`},
     {k:'hitel',n:'Hitelterhelés',w:20,s:clamp(100-(dti-0.1)/0.4*100),note:`törlesztés: a jövedelem ${Math.round(dti*100)}%-a`,
      todo:`<b>Csökkentsd a törlesztési terhet.</b> Jövedelmed ${Math.round(dti*100)}%-a megy hitelre. Nézzük meg a hitelkiváltást vagy az előtörlesztést – ez gyakran havi tízezreket szabadít fel.`},
     {k:'biztositas',n:'Védelem',w:15,s:ins===2?100:dep?(ins===1?30:0):(ins===1?50:60),note:ins===2?'van fedezeted':ins===1?'nem tudod, mi véd':'nincs fedezet',
      todo:dep?`<b>Védd a családodat.</b> Valaki rád számít, és ${ins===1?'nem tudod, van-e':'nincs'} jövedelempótló fedezeted. Egy betegség vagy baleset hónapokra elviheti a bevételt.`:`<b>Nézd át, mi véd egy kieső hónap ellen.</b> Betegség vagy baleset esetén a tartalékod és egy jövedelempótló fedezet tart meg.`},
     {k:'nyugdij',n:'Nyugdíj',w:15,s:[0,70,100][pen],note:['nincs előtakarékosság','egy formában','többféle módon'][pen],
-     todo:`<b>Indíts nyugdíjcélú megtakarítást.</b> Az állam az önkéntes nyugdíjpénztári és nyugdíjbiztosítási befizetések után 20% adójóváírást ad: nyugdíjbiztosításnál évi max. 130 000 Ft-ot, nyugdíjpénztárnál évi max. 150 000 Ft-ot – ez a befizetésed fölé érkező extra pénz.`},
+     todo:`<b>Indíts nyugdíjcélú megtakarítást.</b> Magyarországon az állam az önkéntes nyugdíjpénztári és nyugdíjbiztosítási befizetések után 20% adójóváírást ad: nyugdíjbiztosításnál évi max. 130 000 Ft-ot, nyugdíjpénztárnál évi max. 150 000 Ft-ot – ez a befizetésed fölé érkező extra pénz.`},
     {k:'koltsegvetes',n:'Költségvetés',w:10,s:[0,50,100][bud],note:['nem vezeted','néha vezeted','rendszeresen vezeted'][bud],
      todo:`<b>Vezess költségvetést 30 napig.</b> Az emberek többsége havi tízezreket költ el úgy, hogy nem tudja, mire. Egy egyszerű táblázat elég az induláshoz.`}
   ];
@@ -198,12 +214,12 @@ function calc(){
   let g='';
   if(sav>0){
     const r=0.05/12;let fv=0;for(let i=0;i<120;i++)fv=fv*(1+r)+sav;
-    g=`Ha a havi ${fmt(sav)} Ft-ot 10 évig félreteszed, az <b>${fmt(sav*120)} Ft</b>. Évi 5%-os feltételezett hozammal <b>${fmt(fv)} Ft</b>. (Szemléltetés, nem hozamígéret.)`;
+    g=`Ha havonta ${m(sav)} összeget 10 évig félreteszel, az <b>${m(sav*120)}</b>. Évi 5%-os feltételezett hozammal <b>${m(fv)}</b>. (Szemléltetés, nem hozamígéret.)`;
   }
-  if(free<0)g=`<b>Figyelem:</b> a megadott kiadásaid havi ${fmt(-free)} Ft-tal meghaladják a jövedelmedet. Ez az első, amit rendbe kell tenni.`;
+  if(free<0)g=`<b>Figyelem:</b> a megadott kiadásaid havi ${m(-free)} összeggel meghaladják a jövedelmedet. Ez az első, amit rendbe kell tenni.`;
   $('grow').innerHTML=g;
 
-  const q=new URLSearchParams({pontszam:String(total),temak:weak.map(p=>p.k).join(','),forras:'allapotfelmero'});
+  const q=new URLSearchParams({pontszam:String(total),temak:weak.map(p=>p.k).join(','),forras:'allapotfelmero',penznem:sel.cur});
   $('ctaLink').href='https://tally.so/r/ArdO6W?'+q.toString();
 }
 calc();
