@@ -138,6 +138,8 @@ const ids=['inc','fix','loan','sav','res'];
 const sel={cur:'HUF',dep:null,ins:null,pen:null,bud:null};
 const CUR={HUF:'Ft',EUR:'EUR',USD:'USD',RON:'RON'};
 const m=n=>fmt(n)+'\u00a0'+CUR[sel.cur];
+const track=(n,d)=>{try{window.umami&&window.umami.track(n,d)}catch(e){}};
+let done=false;
 const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
 const fmt=n=>Math.round(n).toLocaleString('hu-HU').replace(/ /g,' ');
 const clamp=x=>Math.max(0,Math.min(100,x));
@@ -155,6 +157,7 @@ for(const id of ids){
   el.addEventListener('input',()=>{const p=el.selectionStart,len=el.value.length;el.value=num(el.value)?fmt(num(el.value)):'';const d=el.value.length-len;try{el.setSelectionRange(p+d,p+d)}catch(e){}calc()});
 }
 $('f').addEventListener('submit',e=>e.preventDefault());
+$('ctaLink').addEventListener('click',()=>track('visszahivas-kattintas',{kitoltve:done?'igen':'nem',pontszam:$('score').textContent}));
 
 const colour=s=>s>=70?'var(--ok)':s>=40?'var(--acc2)':'var(--bad)';
 
@@ -170,6 +173,7 @@ function calc(){
   const missing=(inc?0:1)+(fix?0:1)+['dep','ins','pen','bud'].filter(k=>sel[k]===null).length;
   if(missing){showEmpty(missing);return}
   $('out').hidden=false;$('wait').hidden=true;
+  if(!done){done=true;setTimeout(()=>{track('felmeres-kitoltve',{penznem:sel.cur,pontszam:$('score').textContent})},0)}
   const dep=sel.dep==='1',ins=+sel.ins,pen=+sel.pen,bud=+sel.bud;
   const monthly=fix+loan;
   const months=monthly?res/monthly:0;
