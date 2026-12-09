@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pénzügyi állapotfelmérő</title>
+<meta name="claude:search" content="Ingyenes pénzügyi állapotfelmérő kalkulátor magyar nyelven. A látogató megadja a jövedelmét, kiadásait, megtakarítását, tartalékát és hiteleit, és azonnal kap egy 0–100-as pénzügyi stabilitási pontszámot hat területre bontva, teendőkkel. Sötétlila-narancs felület nagy pontszám-gyűrűvel, a végén visszahívás-kérés gombbal. Pénzügyi egészségteszt, financial health score.">
+<meta name="description" content="Ingyenes pénzügyi állapotfelmérő: 8 kérdés, 2 perc, azonnali pontszám és személyre szabott teendők.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2bbd9b21-e118-43c6-a43f-94f564ebd75c" data-domains="nzakademia.hu,www.nzakademia.hu,nagyzoltan25.github.io"></script>
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: egyenes, segítő tanácsadó – nem bank, nem reklám
+   IDEA: orvosi lelet pénzre – egy pontszám, hat vizsgált érték, három teendő
+   PICTURE: nagy pontszám-gyűrű, alatta hat sáv a területekkel
+   COLOUR and TYPE: @kezdelazeleted márkaszínek – mély lila alap, narancs kiemelés; Sora címek, Inter szöveg
+   LAYOUT: bal oldalt kérdések egy nyugodt oszlopban, jobb oldalt élő eredmény; 900px alatt egymás alatt */
+:root{color-scheme:dark;--bg:#1c1230;--panel:#271a40;--line:#3b2b5c;--ink:#f4eefc;--mute:#b9abd3;--acc:#ff8a3d;--acc2:#ffc06b;--bad:#ff6b6b;--ok:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.topbar{display:flex;align-items:center;gap:10px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}.topbar a{color:var(--ink);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:10px;min-height:44px}.topbar img{width:34px;height:34px}</style>
+<div class="topbar"><a href="index.html"><img src="assets/logo-mark.svg" alt="">NZ Akadémia</a></div>
+
+<style>
+header.band{padding-bottom:8px}
+header h1{font-size:clamp(30px,4.6vw,48px);max-width:18ch}
+header p{color:var(--mute);max-width:60ch;margin:12px 0 0;font-size:17px}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Mennyire állsz stabilan pénzügyileg?</h1>
+  <p>8 kérdés, 2 perc. Azonnal látod a pontszámodat hat területre bontva, és azt a három lépést, ami nálad a legtöbbet hozza.</p>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.q label,.q .lbl{display:block;font-weight:600;margin-bottom:6px}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:-2px;margin-bottom:8px}
+.money{position:relative}
+.money input{width:100%;font:600 18px Inter,sans-serif;padding:12px 44px 12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;text-align:right}
+.money span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1c1230;font-weight:600}
+.sample{color:var(--mute);font-size:13px;margin:0 0 16px}
+</style>
+<main class="band" style="padding-top:20px"><div class="wrap grid">
+<form class="card" id="f" novalidate>
+  <p class="sample">Mintaértékekkel töltöttem ki – írd át a sajátjaidra.</p>
+  <div class="q"><label for="inc">Havi nettó jövedelem</label><small>A háztartás összes nettó bevétele</small><div class="money"><input id="inc" inputmode="numeric" value="450 000"><span>Ft</span></div></div>
+  <div class="q"><label for="fix">Havi kötelező kiadások</label><small>Lakhatás, rezsi, élelmiszer, közlekedés, hitelek nélkül</small><div class="money"><input id="fix" inputmode="numeric" value="260 000"><span>Ft</span></div></div>
+  <div class="q"><label for="loan">Havi hiteltörlesztés</label><small>Lakáshitel, személyi kölcsön, hitelkártya összesen</small><div class="money"><input id="loan" inputmode="numeric" value="60 000"><span>Ft</span></div></div>
+  <div class="q"><label for="sav">Havonta félreteszel</label><div class="money"><input id="sav" inputmode="numeric" value="30 000"><span>Ft</span></div></div>
+  <div class="q"><label for="res">Gyorsan elérhető tartalék most</label><small>Számlán, megtakarításban – amit egy héten belül elérsz</small><div class="money"><input id="res" inputmode="numeric" value="300 000"><span>Ft</span></div></div>
+  <div class="q"><span class="lbl" id="l-dep">Van, aki anyagilag rád számít?</span><div class="seg" data-k="dep" role="group" aria-labelledby="l-dep"><button type="button" data-v="1">Igen</button><button type="button" data-v="0">Nem</button></div></div>
+  <div class="q"><span class="lbl" id="l-ins">Van élet- vagy jövedelempótló biztosításod?</span><div class="seg" data-k="ins" role="group" aria-labelledby="l-ins"><button type="button" data-v="2">Van</button><button type="button" data-v="0">Nincs</button><button type="button" data-v="1">Nem tudom</button></div></div>
+  <div class="q"><span class="lbl" id="l-pen">Takarékoskodsz nyugdíjra?</span><div class="seg" data-k="pen" role="group" aria-labelledby="l-pen"><button type="button" data-v="0">Nem</button><button type="button" data-v="1">Egy formában</button><button type="button" data-v="2">Többféle módon</button></div></div>
+  <div class="q"><span class="lbl" id="l-bud">Vezetsz havi költségvetést?</span><div class="seg" data-k="bud" role="group" aria-labelledby="l-bud"><button type="button" data-v="2">Rendszeresen</button><button type="button" data-v="1">Néha</button><button type="button" data-v="0">Nem</button></div></div>
+</form>
+
+<style>
+.res{position:sticky;top:16px}
+@media(max-width:900px){.res{position:static}}
+.top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:520px){.top{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .6s ease,stroke .3s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 56px Sora,sans-serif}
+.ring b small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);text-align:center;margin-top:-6px}
+.verdict h2{font-size:clamp(24px,2.6vw,32px)}
+.verdict p{color:var(--mute);margin:8px 0 0}
+.bars{margin:26px 0 8px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+@media(max-width:420px){.bar{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
+.bar em{font-style:normal;text-align:right;font-weight:600;white-space:nowrap}
+.bar .note{grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-8px}
+.todo{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.todo h3{font-size:20px;margin-bottom:12px}
+.todo ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.todo li b{color:var(--acc2)}
+.cta{margin-top:24px;background:var(--acc);color:#1c1230;border-radius:16px;padding:20px}
+.cta h3{font-size:21px}
+.cta p{margin:6px 0 14px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#1c1230;color:#fff;font-weight:600;text-decoration:none}
+.grow{margin-top:18px;font-size:15px;color:var(--mute)}
+.grow b{color:var(--ink);white-space:nowrap}
+</style>
+<section class="card res" aria-live="polite">
+  <div class="top">
+    <div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="84"/><circle class="fg" id="arc" cx="100" cy="100" r="84"/></svg><b><span><span id="score">–</span><small>/ 100</small></span></b></div>
+    <div class="verdict"><h2 id="vt">Számolok…</h2><p id="vp"></p></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="grow" id="grow"></p>
+  <div class="todo"><h3>A te három legfontosabb lépésed</h3><ol id="todo"></ol></div>
+  <div class="cta">
+    <h3>Átnézzük együtt a te helyzetedet?</h3>
+    <p>15 perces, díjmentes telefonos beszélgetés. Megmutatom, melyik lépéssel kezdd, és mennyit hoz.</p>
+    <a id="ctaLink" href="https://tally.so/r/ArdO6W" target="_blank" rel="noopener">Kérek visszahívást</a>
+  </div>
+</section>
+</div></main>
+
+<style>
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer b{color:var(--ink)}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<footer class="band"><div class="wrap">
+  <p><b>Nagy Zoltán</b> – független pénzügyi tanácsadó · NZ Akadémia · MNB nyilvántartási szám: 222110700195</p>
+  <p>A kalkulátor tájékoztató jellegű, általános pénzügyi önfelmérés. Nem minősül befektetési tanácsadásnak vagy ajánlattételnek. A megadott adatokat az oldal nem menti és nem továbbítja.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ids=['inc','fix','loan','sav','res'];
+const sel={dep:'1',ins:'0',pen:'0',bud:'1'};
+const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
+const fmt=n=>Math.round(n).toLocaleString('hu-HU').replace(/ /g,' ');
+const clamp=x=>Math.max(0,Math.min(100,x));
+const C=2*Math.PI*84;$('arc').style.strokeDasharray=C;
+
+for(const g of document.querySelectorAll('.seg')){
+  const k=g.dataset.k;
+  for(const b of g.querySelectorAll('button')){
+    b.setAttribute('aria-pressed',b.dataset.v===sel[k]);
+    b.addEventListener('click',()=>{sel[k]=b.dataset.v;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);calc()});
+  }
+}
+for(const id of ids){
+  const el=$(id);
+  el.addEventListener('input',()=>{const p=el.selectionStart,len=el.value.length;el.value=num(el.value)?fmt(num(el.value)):'';const d=el.value.length-len;try{el.setSelectionRange(p+d,p+d)}catch(e){}calc()});
+}
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+const colour=s=>s>=70?'var(--ok)':s>=40?'var(--acc2)':'var(--bad)';
+
+function calc(){
+  const inc=num($('inc').value),fix=num($('fix').value),loan=num($('loan').value),sav=num($('sav').value),res=num($('res').value);
+  const dep=sel.dep==='1',ins=+sel.ins,pen=+sel.pen,bud=+sel.bud;
+  const monthly=fix+loan;
+  const months=monthly?res/monthly:0;
+  const rate=inc?sav/inc:0;
+  const dti=inc?loan/inc:0;
+  const free=inc-fix-loan-sav;
+
+  const P=[
+    {k:'tartalek',n:'Vésztartalék',w:20,s:clamp(months/6*100),note:months>=0.1?`${months.toFixed(1).replace('.',',')} hónapra elég`:'nincs tartalék',
+     todo:months<3
+       ?`<b>Első cél: ${fmt(monthly*3)} Ft vésztartalék</b> (3 havi kiadás). Most ${fmt(Math.max(0,monthly*3-res))} Ft hiányzik. Ha megvan, a következő cél a 6 havi tartalék: ${fmt(monthly*6)} Ft. Külön számlán tartsd, ne a folyószámládon.`
+       :`<b>Az első lépcső megvan, most jön a 6 havi tartalék: ${fmt(monthly*6)} Ft.</b> Még ${fmt(Math.max(0,monthly*6-res))} Ft hiányzik. Külön számlán tartsd, ne a folyószámládon.`},
+    {k:'megtakaritas',n:'Megtakarítás',w:20,s:clamp(rate/0.2*100),note:`a jövedelmed ${Math.round(rate*100)}%-a`,
+     todo:rate<0.1
+       ?`<b>Első cél: tegyél félre havi ${fmt(inc*0.1)} Ft-ot</b> (a jövedelem 10%-a). Ha ez stabilan megy, emeld 20%-ra: ${fmt(inc*0.2)} Ft. Állíts be automatikus átutalást fizetésnapra – amit nem látsz, azt nem költöd el.`
+       :`<b>A 10% megvan, most törekedj 20%-ra: havi ${fmt(inc*0.2)} Ft.</b> Minden fizetésemelés felét told a megtakarításba, így észrevétlenül éred el.`},
+    {k:'hitel',n:'Hitelterhelés',w:20,s:clamp(100-(dti-0.1)/0.4*100),note:`törlesztés: a jövedelem ${Math.round(dti*100)}%-a`,
+     todo:`<b>Csökkentsd a törlesztési terhet.</b> Jövedelmed ${Math.round(dti*100)}%-a megy hitelre. Nézzük meg a hitelkiváltást vagy az előtörlesztést – ez gyakran havi tízezreket szabadít fel.`},
+    {k:'biztositas',n:'Védelem',w:15,s:ins===2?100:dep?(ins===1?30:0):(ins===1?50:60),note:ins===2?'van fedezeted':ins===1?'nem tudod, mi véd':'nincs fedezet',
+     todo:dep?`<b>Védd a családodat.</b> Valaki rád számít, és ${ins===1?'nem tudod, van-e':'nincs'} jövedelempótló fedezeted. Egy betegség vagy baleset hónapokra elviheti a bevételt.`:`<b>Nézd át, mi véd egy kieső hónap ellen.</b> Betegség vagy baleset esetén a tartalékod és egy jövedelempótló fedezet tart meg.`},
+    {k:'nyugdij',n:'Nyugdíj',w:15,s:[0,70,100][pen],note:['nincs előtakarékosság','egy formában','többféle módon'][pen],
+     todo:`<b>Indíts nyugdíjcélú megtakarítást.</b> Az állam az önkéntes nyugdíjpénztári és nyugdíjbiztosítási befizetések után 20% adójóváírást ad: nyugdíjbiztosításnál évi max. 130 000 Ft-ot, nyugdíjpénztárnál évi max. 150 000 Ft-ot – ez a befizetésed fölé érkező extra pénz.`},
+    {k:'koltsegvetes',n:'Költségvetés',w:10,s:[0,50,100][bud],note:['nem vezeted','néha vezeted','rendszeresen vezeted'][bud],
+     todo:`<b>Vezess költségvetést 30 napig.</b> Az emberek többsége havi tízezreket költ el úgy, hogy nem tudja, mire. Egy egyszerű táblázat elég az induláshoz.`}
+  ];
+  const total=Math.round(P.reduce((a,p)=>a+p.s*p.w,0)/100);
+
+  $('score').textContent=total;
+  $('arc').style.strokeDashoffset=C*(1-total/100);
+  $('arc').style.stroke=colour(total);
+  const [t,d]=total>=80?['Erős alapokon állsz','A legtöbb terület rendben van. A finomhangolással még gyorsabban nő a vagyonod.']
+    :total>=60?['Jó irányban haladsz','Az alapok megvannak, de van két-három rés, ami egy váratlan helyzetben megfoghat.']
+    :total>=40?['Sérülékeny a helyzeted','Egy nagyobb váratlan kiadás vagy kieső hónap komoly nehézséget okozna. Ezen gyorsan lehet javítani.']
+    :['Most érdemes lépni','Több alapvető terület hiányzik. Jó hír: a legtöbb lépés kis összeggel is elindítható.'];
+  $('vt').textContent=t;$('vp').textContent=d;
+
+  $('bars').innerHTML=P.map(p=>`<div class="bar"><span>${p.n}</span><div class="track"><i style="width:${Math.max(3,p.s)}%;background:${colour(p.s)}"></i></div><em>${Math.round(p.s)}</em><span class="note">${p.note}</span></div>`).join('');
+
+  const weak=[...P].sort((a,b)=>a.s-b.s).filter(p=>p.s<100).slice(0,3);
+  $('todo').innerHTML=weak.length?weak.map(p=>`<li>${p.todo}</li>`).join(''):'<li><b>Minden terület rendben.</b> A következő szint: a megtakarításaid hozamának és költségeinek átnézése.</li>';
+
+  let g='';
+  if(sav>0){
+    const r=0.05/12;let fv=0;for(let i=0;i<120;i++)fv=fv*(1+r)+sav;
+    g=`Ha a havi ${fmt(sav)} Ft-ot 10 évig félreteszed, az <b>${fmt(sav*120)} Ft</b>. Évi 5%-os feltételezett hozammal <b>${fmt(fv)} Ft</b>. (Szemléltetés, nem hozamígéret.)`;
+  }
+  if(free<0)g=`<b>Figyelem:</b> a megadott kiadásaid havi ${fmt(-free)} Ft-tal meghaladják a jövedelmedet. Ez az első, amit rendbe kell tenni.`;
+  $('grow').innerHTML=g;
+
+  const q=new URLSearchParams({pontszam:String(total),temak:weak.map(p=>p.k).join(','),forras:'allapotfelmero'});
+  $('ctaLink').href='https://tally.so/r/ArdO6W?'+q.toString();
+}
+calc();
+}
+</script>
+</body>
+</html>
