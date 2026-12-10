@@ -116,7 +116,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
   if (!btn) return;
   btn.addEventListener('click', function () {
     var id = box.getAttribute('data-tally-id');
-    box.innerHTML = '<iframe data-tally-src="https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Jelentkezés – pénzügyi tanácsadói pálya" style="border:0;width:100%"></iframe>';
+    box.innerHTML = '<iframe data-tally-src="https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="' + (document.documentElement.lang==='en'?'Apply – financial advisor career':'Jelentkezés – pénzügyi tanácsadói pálya') + '" style="border:0;width:100%"></iframe>';
     var s = document.createElement('script');
     s.src = 'https://tally.so/widgets/embed.js';
     s.onload = function () { if (window.Tally) window.Tally.loadEmbeds(); };
@@ -213,6 +213,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
   if(!mq.matches) return;
   root.classList.add('is-phone');
   var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  var EN=root.lang==='en';
 
   /* 1) Hosszú listák összecsukása: az első N elem látszik */
   var folds=[['.charts',2],['.state-row',1],['.why-grid',3],['.lgroups',1],['.gcol2 ul',3],['.cmp tbody',3],['.cv-grid',1]];
@@ -222,7 +223,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
       var n=f[1]; if(kids.length<=n+0) return;
       var hidden=kids.slice(n); hidden.forEach(function(k){k.classList.add('m-hide');});
       var b=document.createElement('button'); b.type='button'; b.className='m-more';
-      b.innerHTML='Továbbiak megjelenítése <span>('+hidden.length+')</span>';
+      b.innerHTML=(EN?'Show more':'Továbbiak megjelenítése')+' <span>('+hidden.length+')</span>';
       b.addEventListener('click',function(){hidden.forEach(function(k){k.classList.remove('m-hide');}); b.remove();});
       var anchor=box.tagName==='TBODY'?box.closest('.cmp-wrap')||box.closest('table'):box;
       anchor.insertAdjacentElement('afterend',b);
@@ -234,11 +235,12 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
     karrier:[['kinek','Kinek szól'],['diakoknak','Egyetemistáknak'],['mellekallas','Mellékállás'],['szakmabelieknek','Szakmabelieknek'],['karrierut','Karrierút'],['gyik','GYIK'],['jelentkezes','Jelentkezés']],
     tanacsadas:[['celok','Célok'],['teruletek','Területek'],['tamogatasok','Állami támogatás'],['folyamat','Folyamat'],['foglalas','Foglalás'],['gyik','GYIK']],
     korrepetalas:[['foglalas','Foglalás'],['csoportok','Barátokkal']],
-    rolam:[['kapcsolat','Kapcsolat']]
+    rolam:[['kapcsolat','Kapcsolat']],
+    'karrier-en':[['who','Who it\'s for'],['students','Students'],['parttime','Part-time'],['professionals','Professionals'],['path','Career path'],['faq','FAQ'],['apply','Apply']]
   };
   var items=(navs[page]||[]).filter(function(x){return document.getElementById(x[0]);});
   if(items.length>=3){
-    var nav=document.createElement('nav'); nav.className='m-quick'; nav.setAttribute('aria-label','Ugrás az oldalon');
+    var nav=document.createElement('nav'); nav.className='m-quick'; nav.setAttribute('aria-label',EN?'Jump to section':'Ugrás az oldalon');
     nav.innerHTML=items.map(function(x){return '<a href="#'+x[0]+'">'+x[1]+'</a>';}).join('');
     var hero=document.querySelector('main section'); if(hero) hero.insertAdjacentElement('afterend',nav);
     var links=nav.querySelectorAll('a');
@@ -249,12 +251,13 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
   }
 
   /* 3) Alsó cselekvési sáv */
-  var tel=['tel:+36301966102','Hívás'];
+  var tel=['tel:+36301966102',EN?'Call':'Hívás'];
   var bars={
     index:[['korrepetalas.html#foglalas','Órát foglalok'],['tanacsadas.html#foglalas','Tanácsadás']],
     korrepetalas:[['#foglalas','Órát foglalok'],tel],
     tanacsadas:[['#foglalas','Díjmentes időpont'],tel],
     karrier:[['#jelentkezes','Visszahívást kérek'],tel],
+    'karrier-en':[['#apply','Request a callback'],tel],
     rolam:[['#kapcsolat','Kapcsolat'],tel]
   };
   var cfg=bars[page]||[['rolam.html#kapcsolat','Kapcsolat'],tel];
@@ -284,7 +287,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
     rest.forEach(function(c){c.classList.add('m-hide');});
     sec.classList.add('m-folded');
     var b=document.createElement('button'); b.type='button'; b.className='m-more m-open';
-    b.textContent='Kibontom ↓';
+    b.textContent=document.documentElement.lang==='en'?'Show section ↓':'Kibontom ↓';
     b.addEventListener('click',function(){rest.forEach(function(c){c.classList.remove('m-hide');}); sec.classList.remove('m-folded'); b.remove();});
     head.insertAdjacentElement('afterend',b);
   });
