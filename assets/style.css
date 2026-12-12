@@ -783,3 +783,35 @@ html{scroll-padding-top:90px}
 .lang-note a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .nav .nav-lang{display:none}
 @media (max-width:640px){.site-header .lang-btn{display:none}.nav .nav-lang{display:block}}
+
+/* ===== Hirdetési céloldal (csatlakozz.html) ===== */
+.lp-header .wrap{justify-content:space-between}
+.lp-header .logo{cursor:default}
+.lp-call{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.lp-hero{padding:56px 0 64px}
+.lp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.lp-pitch h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;margin:0}
+.lp-who{display:flex;flex-wrap:wrap;gap:8px}
+.lp-who span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600;color:#DCE3EC}
+.lp-form{background:#fff;color:#10213a;border-radius:20px;padding:24px 24px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);scroll-margin-top:90px}
+.lp-form-head{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:1px solid #E3E8EE;margin-bottom:8px}
+.lp-form-head b{font-family:Manrope,sans-serif;font-size:22px;font-weight:800}
+.lp-form-head span{font-size:14px;color:#1E7A52;font-weight:600}
+.lp-form-body{min-height:560px}
+.lp-form-note{color:#5B6B7F;margin:8px 0 0}
+.lp-form-note a{color:#1E7A52}
+.lp-me{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;max-width:980px}
+.lp-me .why-me-photo{width:220px;height:220px;border-radius:50%;object-fit:cover}
+.lp-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.lp-quote{margin:0;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.lp-quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.lp-quote figcaption b{display:block} .lp-quote figcaption span{font-size:14px;color:var(--muted)}
+.lp-more{margin-top:8px;font-weight:600}
+.lp-footer .wrap{display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.lp-grid{grid-template-columns:1fr;gap:28px}.lp-me{grid-template-columns:1fr;gap:20px}.lp-me .why-me-photo{width:140px;height:140px}}
+@media (max-width:640px){.lp-hero{padding:32px 0 40px}.lp-form{padding:18px 16px 12px;border-radius:16px}.lp-call span{display:none}.lp-call{padding:0 12px}}
+.lp-grid{grid-template-areas:"top form" "rest form";grid-template-rows:auto 1fr;row-gap:24px}
+.lp-top{grid-area:top}.lp-rest{grid-area:rest;align-self:start}.lp-form{grid-area:form}
+.lp-form .lp-form-note{color:#5B6B7F}
+@media (max-width:900px){.lp-grid{grid-template-areas:"top" "form" "rest"}}
+@media (max-width:640px){.lp-who span{font-size:13px;padding:5px 10px}.lp-pitch h1,.lp-top h1{font-size:32px}}

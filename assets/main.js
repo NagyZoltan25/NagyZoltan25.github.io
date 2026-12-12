@@ -258,6 +258,7 @@ document.querySelectorAll('.tally-box').forEach(function (box) {
     tanacsadas:[['#foglalas','Díjmentes időpont'],tel],
     karrier:[['#jelentkezes','Visszahívást kérek'],tel],
     'karrier-en':[['#apply','Request a callback'],tel],
+    csatlakozz:[['#urlap','Visszahívást kérek'],tel],
     rolam:[['#kapcsolat','Kapcsolat'],tel]
   };
   var cfg=bars[page]||[['rolam.html#kapcsolat','Kapcsolat'],tel];
