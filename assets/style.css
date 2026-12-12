@@ -815,3 +815,8 @@ html{scroll-padding-top:90px}
 .lp-form .lp-form-note{color:#5B6B7F}
 @media (max-width:900px){.lp-grid{grid-template-areas:"top" "form" "rest"}}
 @media (max-width:640px){.lp-who span{font-size:13px;padding:5px 10px}.lp-pitch h1,.lp-top h1{font-size:32px}}
+.lp-head-r{display:flex;align-items:center;gap:16px}
+.lp-site{font-weight:700;color:var(--accent);text-decoration:none;font-size:15px;white-space:nowrap}
+.lp-site:hover{text-decoration:underline}
+@media (max-width:640px){.lp-head-r{gap:10px}.lp-site{font-size:14px}.lp-header .logo-text small{display:none}}
+@media (max-width:430px){.lp-header .logo-text{display:none}}
