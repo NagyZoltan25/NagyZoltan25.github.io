@@ -820,3 +820,8 @@ html{scroll-padding-top:90px}
 .lp-site:hover{text-decoration:underline}
 @media (max-width:640px){.lp-head-r{gap:10px}.lp-site{font-size:14px}.lp-header .logo-text small{display:none}}
 @media (max-width:430px){.lp-header .logo-text{display:none}}
+.lp-loc{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-weight:600;color:#9FD8BC;font-size:16px}
+.lp-form-head{flex-direction:row!important;align-items:center;gap:12px}
+.lp-form-head img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.lp-form-head div{display:flex;flex-direction:column;gap:2px}
+.lp-fallback{margin-top:4px}

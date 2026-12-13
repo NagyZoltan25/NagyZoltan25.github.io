@@ -10,7 +10,7 @@
   <meta property="og:title" content="Építs saját szakmát – tanulás vagy munka mellett">
   <meta property="og:description" content="Pénzügyi tanácsadói pálya: rugalmas beosztás, mentor, teljesítményarányos jövedelem. Jelentkezés 30 másodperc alatt.">
   <meta property="og:image" content="https://nzakademia.hu/assets/zoli-portre.jpg">
-  <link rel="stylesheet" href="assets/style.css?v=2612121440">
+  <link rel="stylesheet" href="assets/style.css?v=2612130930">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="2bbd9b21-e118-43c6-a43f-94f564ebd75c" data-domains="nzakademia.hu,www.nzakademia.hu,nagyzoltan25.github.io"></script>
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
 <script>(function(){try{var t=localStorage.getItem("nz-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
@@ -20,7 +20,7 @@
 <header class="site-header lp-header">
   <div class="wrap">
     <span class="logo"><img src="assets/logo-mark.svg" width="42" height="42" alt=""><span class="logo-text">NZ Akadémia<small>Nagy Zoltán · pénzügyi tanácsadó</small></span></span>
-    <div class="lp-head-r"><a class="lp-site" href="index.html" data-umami-event="lp-teljes-oldal">Teljes weboldal →</a>
+    <div class="lp-head-r"><a class="lp-site" href="karrier.html" data-umami-event="lp-teljes-oldal">Teljes weboldal →</a>
     <a class="btn ghost lp-call" href="tel:+36301966102" data-umami-event="lp-fejlec-hivas"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 30 196 6102</span></a></div>
   </div>
 </header>
@@ -33,6 +33,7 @@
       <span class="eyebrow">Pénzügyi tanácsadói pálya</span>
       <h1>Építs saját szakmát – tanulás vagy munka mellett.</h1>
       <p class="lead">Pénzügyi tanácsadóként embereknek és családoknak segítesz rendet tenni a pénzügyeikben. Te osztod be az idődet, és nem maradsz egyedül.</p>
+      <p class="lp-loc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Budapest, Szeged és Pécs környékén – személyesen és online</p>
     </div>
     <div class="stack lp-rest">
       <ul class="ticks light">
@@ -45,12 +46,14 @@
     </div>
     <div class="lp-form" id="urlap">
       <div class="lp-form-head">
-        <b>Kérj visszahívást</b>
-        <span>30 másodperc · név és telefonszám · 1–2 munkanapon belül hívlak</span>
+        <img src="assets/zoli-portre.jpg" width="52" height="52" alt="">
+        <div><b>Kérj visszahívást</b>
+        <span>Én hívlak, személyesen – 1–2 munkanapon belül</span></div>
       </div>
       <div class="lp-form-body" data-tally-lp="J1Aaxd">
         <noscript><a class="btn" href="https://tally.so/r/J1Aaxd">Visszahívást kérek</a></noscript>
       </div>
+      <p class="small lp-form-note lp-fallback">Nem töltődik be az űrlap? <a id="lp-direct" href="https://tally.so/r/J1Aaxd" target="_blank" rel="noopener" data-umami-event="lp-urlap-kulon">Nyisd meg itt →</a></p>
       <p class="small lp-form-note">Kötetlen beszélgetés, semmire nem kötelez. Az űrlapot a Tally (Belgium, EU) szolgáltatja – <a href="adatkezeles.html#karrier">adatkezelés</a>.</p>
     </div>
   </div>
@@ -118,6 +121,7 @@
   var box=document.querySelector('[data-tally-lp]'); if(!box) return;
   var id=box.getAttribute('data-tally-lp');
   var q=new URLSearchParams(location.search), src=q.get('utm_source')||'csatlakozz';
+  var d=document.getElementById('lp-direct'); if(d) d.href='https://tally.so/r/'+id+'?utm_source='+encodeURIComponent(src);
   var url='https://tally.so/embed/'+id+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&utm_source='+encodeURIComponent(src);
   box.innerHTML='<iframe data-tally-src="'+url+'" loading="eager" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" title="Visszahívás kérése – pénzügyi tanácsadói pálya" style="border:0;width:100%"></iframe>';
   var s=document.createElement('script'); s.src='https://tally.so/widgets/embed.js';
