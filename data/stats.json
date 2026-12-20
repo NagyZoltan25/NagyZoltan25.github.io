@@ -1,8 +1,8 @@
 {
- "hours": 2416,
+ "hours": 2428,
  "students": 76,
- "counted_until": "2026-12-13T23:47:23+01:00",
- "updated": "2026-12-13",
+ "counted_until": "2026-12-20T23:49:26+01:00",
+ "updated": "2026-12-20",
  "known_students": [
   "adam vajk",
   "agyas benedek csiszar",
@@ -17,6 +17,7 @@
   "bendeguz dely",
   "bendeguz geszler",
   "bertalan kosa",
+  "borisz geza otvos",
   "borisz otvos",
   "diana toth",
   "domonkos szilagyi",
